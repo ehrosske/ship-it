@@ -11,3 +11,8 @@ def health():
 def root():
     return {"env": os.getenv("APP_ENV", "unknown")}
 
+@app.get("/version")
+def version():
+    return {"version": os.getenv("APP_VERSION", "dev")}
+
+
