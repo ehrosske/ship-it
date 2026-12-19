@@ -37,7 +37,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
-            - name: Build image for scanning
+      - name: Build image for scanning
         uses: docker/build-push-action@v7
         with:
           context: .
