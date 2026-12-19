@@ -21,7 +21,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m pytest -v
-    build:
+  build:
     runs-on: ubuntu-latest
     needs: test
     permissions:
