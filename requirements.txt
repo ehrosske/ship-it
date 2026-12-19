@@ -3,4 +3,4 @@ uvicorn[standard]
 httpx
 pytest
 psycopg[binary]
-
+ruff

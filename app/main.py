@@ -2,11 +2,13 @@ import os
 from contextlib import asynccontextmanager
 
 import psycopg
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from pydantic import BaseModel
+
 
 def get_conn():
     return psycopg.connect(os.environ["DATABASE_URL"])
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -18,10 +20,13 @@ async def lifespan(app: FastAPI):
         )
     yield
 
+
 app = FastAPI(title="ship-it", lifespan=lifespan)
+
 
 class NoteIn(BaseModel):
     text: str
+
 
 @app.post("/notes", status_code=201)
 def create_note(note: NoteIn):
@@ -31,22 +36,24 @@ def create_note(note: NoteIn):
         ).fetchone()
     return {"id": row[0], "text": note.text}
 
+
 @app.get("/notes")
 def list_notes():
     with get_conn() as conn:
         rows = conn.execute("SELECT id, text FROM notes ORDER BY id").fetchall()
     return [{"id": r[0], "text": r[1]} for r in rows]
 
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
 
 @app.get("/")
 def root():
     return {"env": os.getenv("APP_ENV", "unknown")}
 
+
 @app.get("/version")
 def version():
     return {"version": os.getenv("APP_VERSION", "dev")}
-
-
