@@ -1,5 +1,7 @@
 # ship-it
 
+[![CI](https://github.com/ehrosske/ship-it/actions/workflows/ci.yml/badge.svg)](https://github.com/ehrosske/ship-it/actions/workflows/ci.yml)
+
 A small FastAPI service used as a hands-on DevOps project: the goal is to take
 an app from source code to a fully automated, monitored deployment.
 All configuration lives in this repository.
