@@ -16,6 +16,7 @@ All configuration lives in this repository.
 - Configuration via environment variables (12-factor style)
 - Notes API backed by PostgreSQL
 - Docker Compose stack: app, PostgreSQL (persistent volume) and nginx reverse proxy
+- CI/CD with GitHub Actions: lint, tests, Docker build, Trivy scan, push to GHCR
 
 
 ## Endpoints
@@ -104,7 +105,7 @@ docker compose down
 - [x] Tests with pytest
 - [x] Dockerfile (multi-stage, non-root, healthcheck)
 - [x] docker-compose: app + PostgreSQL + nginx
-- [ ] CI with GitHub Actions (lint, test, build, Trivy scan, push to GHCR)
+- [x] CI with GitHub Actions (lint, test, build, Trivy scan, push to GHCR)
 - [ ] Terraform: VM, network, firewall
 - [ ] Ansible: provisioning and deployment
 - [ ] Monitoring: Prometheus, Grafana, alerts
