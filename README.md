@@ -17,6 +17,7 @@ All configuration lives in this repository.
 - Notes API backed by PostgreSQL
 - Docker Compose stack: app, PostgreSQL (persistent volume) and nginx reverse proxy
 - CI/CD with GitHub Actions: lint, tests, Docker build, Trivy scan, push to GHCR
+- Infrastructure as code with Terraform (local VM via Multipass)
 
 
 ## Endpoints
@@ -79,6 +80,40 @@ docker compose down
 **docker compose down -v**  also deletes the database volume.
 
 
+## Infrastructure (Terraform)
+
+The VM that runs the stack is provisioned with Terraform using the
+[Multipass](https://multipass.run) provider, so the whole setup is local and
+free — no cloud account required.
+
+Prerequisites: `multipass` and `terraform` installed locally.
+
+```bash
+cd terraform
+terraform init
+terraform plan
+terraform apply
+```
+
+This creates an Ubuntu VM named `shipit` (2 vCPU, 2 GB RAM, 20 GB disk).
+Print its IP:
+
+```bash
+terraform output ipv4
+```
+
+Destroy the VM when you are done (state is kept in `terraform.tfstate`,
+which is git-ignored):
+
+```bash
+terraform destroy
+```
+
+> Note: this intentionally targets a local VM instead of a cloud provider,
+> to keep the project free and reproducible. The same Terraform workflow
+> (init/plan/apply) applies to cloud providers by swapping the provider block.
+
+
 ## Project structure
 
 ```
@@ -106,6 +141,6 @@ docker compose down
 - [x] Dockerfile (multi-stage, non-root, healthcheck)
 - [x] docker-compose: app + PostgreSQL + nginx
 - [x] CI with GitHub Actions (lint, test, build, Trivy scan, push to GHCR)
-- [ ] Terraform: VM, network, firewall
+- [x] Terraform: VM provisioning (local Multipass provider)
 - [ ] Ansible: provisioning and deployment
 - [ ] Monitoring: Prometheus, Grafana, alerts
