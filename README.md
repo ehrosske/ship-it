@@ -123,6 +123,9 @@ terraform destroy
 │   └── main.py
 ├── nginx/
 │   └── default.conf
+├── terraform/
+│   ├── main.tf
+│   └── .terraform.lock.hcl
 ├── tests/
 │   └── test_main.py
 ├── Dockerfile
