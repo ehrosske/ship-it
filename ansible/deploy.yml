@@ -48,3 +48,4 @@
       shell: docker compose up -d --build
       args:
         chdir: "{{ app_dir }}"
+        
