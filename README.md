@@ -18,6 +18,7 @@ All configuration lives in this repository.
 - Docker Compose stack: app, PostgreSQL (persistent volume) and nginx reverse proxy
 - CI/CD with GitHub Actions: lint, tests, Docker build, Trivy scan, push to GHCR
 - Infrastructure as code with Terraform (local VM via Multipass)
+- Ansible playbooks for repeatable VM setup and application deployment
 
 
 ## Endpoints
@@ -80,7 +81,7 @@ docker compose down
 **docker compose down -v**  also deletes the database volume.
 
 
-## Infrastructure (Terraform)
+## Terraform
 
 The VM that runs the stack is provisioned with Terraform using the
 [Multipass](https://multipass.run) provider, so the whole setup is local and
@@ -114,10 +115,45 @@ terraform destroy
 > (init/plan/apply) applies to cloud providers by swapping the provider block.
 
 
+## Ansible
+
+Two playbooks split the responsibilities:
+
+- `playbook.yml` — installs Docker and Docker Compose on the VM.
+- `deploy.yml` — copies the application code and starts the Compose stack.
+
+Prerequisites: `ansible` installed locally, and your public SSH key added to
+`~ubuntu/.ssh/authorized_keys` on the VM.
+
+Inventory (`ansible/inventory.ini`):
+
+```ini
+[shipit]
+shipit-vm ansible_host=<vm-ip> ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/shipit
+```
+
+Deploy:
+```bash
+cd ansible
+ansible-playbook -i inventory.ini playbook.yml   # Docker + Compose
+ansible-playbook -i inventory.ini deploy.yml     # code + running stack
+```
+
+CHeck connectivity:
+```bash
+ansible -i inventory.ini shipit -m ping
+```
+
+
+
 ## Project structure
 
 ```
 .
+├── ansible/
+│   ├── inventory.ini
+│   ├── playbook.yml
+│   └── deploy.yml
 ├── app/
 │   ├── __init__.py
 │   └── main.py
@@ -145,5 +181,5 @@ terraform destroy
 - [x] docker-compose: app + PostgreSQL + nginx
 - [x] CI with GitHub Actions (lint, test, build, Trivy scan, push to GHCR)
 - [x] Terraform: VM provisioning (local Multipass provider)
-- [ ] Ansible: provisioning and deployment
+- [x] Ansible: provisioning and deployment
 - [ ] Monitoring: Prometheus, Grafana, alerts
