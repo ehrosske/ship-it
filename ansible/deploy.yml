@@ -1,0 +1,50 @@
+- name: Deploy ship-it app
+  hosts: shipit
+  become: true
+
+  vars:
+    project_root: "{{ playbook_dir }}/.."
+    app_dir: /opt/shipit
+
+  tasks:
+    - name: Create app directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: "0755"
+
+    - name: Copy application code
+      copy:
+        src: "{{ project_root }}/{{ item }}/"
+        dest: "{{ app_dir }}/{{ item }}/"
+        owner: ubuntu
+        group: ubuntu
+      loop:
+        - app
+        - nginx
+
+    - name: Copy project files
+      copy:
+        src: "{{ project_root }}/{{ item }}"
+        dest: "{{ app_dir }}/{{ item }}"
+        owner: ubuntu
+        group: ubuntu
+      loop:
+        - Dockerfile
+        - docker-compose.yml
+        - requirements.txt
+
+    - name: Copy environment file
+      copy:
+        src: "{{ project_root }}/.env"
+        dest: "{{ app_dir }}/.env"
+        owner: ubuntu
+        group: ubuntu
+        mode: "0600"
+
+    - name: Start the stack
+      shell: docker compose up -d --build
+      args:
+        chdir: "{{ app_dir }}"
