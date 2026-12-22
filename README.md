@@ -150,6 +150,9 @@ ansible -i inventory.ini shipit -m ping
 
 ```
 .
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── ansible/
 │   ├── inventory.ini
 │   ├── playbook.yml
