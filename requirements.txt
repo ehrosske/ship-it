@@ -4,3 +4,4 @@ httpx
 pytest
 psycopg[binary]
 ruff
+prometheus-fastapi-instrumentator

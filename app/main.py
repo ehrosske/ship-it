@@ -5,6 +5,8 @@ import psycopg
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from prometheus_fastapi_instrumentator import Instrumentator
+
 
 def get_conn():
     return psycopg.connect(os.environ["DATABASE_URL"])
@@ -22,6 +24,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="ship-it", lifespan=lifespan)
+
+Instrumentator().instrument(app).expose(app)
 
 
 class NoteIn(BaseModel):

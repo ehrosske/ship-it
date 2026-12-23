@@ -1,0 +1,18 @@
+groups:
+  - name: shipit
+    rules:
+      - alert: AppDown
+        expr: up{job="shipit-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ship-it app is down"
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "5xx error rate is above 0.1 req/s"
