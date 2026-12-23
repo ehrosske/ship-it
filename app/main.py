@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 import psycopg
 from fastapi import FastAPI
+from prometheus_fastapi_instrumentator import Instrumentator
 from pydantic import BaseModel
 
 
@@ -22,6 +23,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="ship-it", lifespan=lifespan)
+
+Instrumentator().instrument(app).expose(app)
 
 
 class NoteIn(BaseModel):
