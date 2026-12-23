@@ -144,6 +144,17 @@ CHeck connectivity:
 ansible -i inventory.ini shipit -m ping
 ```
 
+## Monitoring
+
+The app exposes Prometheus metrics at `/metrics`. Prometheus scrapes them every 15s.
+Grafana is provisioned with a Prometheus datasource and an overview dashboard
+(RPS, error rate, p95 latency, app up). Alert rules live in `prometheus/alerts.yml`
+(`AppDown`, `HighErrorRate`).
+
+| Service    | URL                    |
+|------------|------------------------|
+| Prometheus | http://localhost:9090  |
+| Grafana    | http://localhost:3000  |
 
 
 ## Project structure
@@ -185,4 +196,4 @@ ansible -i inventory.ini shipit -m ping
 - [x] CI with GitHub Actions (lint, test, build, Trivy scan, push to GHCR)
 - [x] Terraform: VM provisioning (local Multipass provider)
 - [x] Ansible: provisioning and deployment
-- [ ] Monitoring: Prometheus, Grafana, alerts
+- [x] Monitoring: Prometheus, Grafana, alerts
