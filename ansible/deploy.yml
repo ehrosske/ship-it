@@ -24,6 +24,8 @@
       loop:
         - app
         - nginx
+        - prometheus
+        - grafana
 
     - name: Copy project files
       copy:
